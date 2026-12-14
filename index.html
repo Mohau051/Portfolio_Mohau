@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohau Letooane | Cosmic Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --space-black: #0a0e17;
+            --cosmic-blue: #1a237e;
+            --nebula-purple: #7b1fa2;
+            --starlight: #e3f2fd;
+            --planet-orange: #ff9800;
+            --galaxy-pink: #ec407a;
+            --asteroid-gray: #546e7a;
+            --quantum-teal: #00bcd4;
+            --dark-matter: #121212;
+        }
+
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--space-black);
+            color: var(--starlight);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 5% 15%, rgba(123, 31, 162, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 95% 85%, rgba(0, 188, 212, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(26, 35, 126, 0.05) 0%, transparent 40%);
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* ===== ANIMATED BACKGROUND ELEMENTS ===== */
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(20px);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .comet {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--quantum-teal), transparent);
+            transform: rotate(45deg);
+            animation: cometFly 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes cometFly {
+            0% {
+                transform: translate(-100px, -100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(100vw + 100px), calc(100vh + 100px)) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background-color: rgba(10, 14, 23, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 188, 212, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--galaxy-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--starlight);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--galaxy-pink));
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav ul li a:hover {
+            color: var(--quantum-teal);
+        }
+
+        nav ul li a:hover::after {
+            width: 80%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--quantum-teal);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding-top: 180px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--planet-orange), var(--galaxy-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: cosmicGlow 8s infinite alternate;
+            line-height: 1.2;
+        }
+
+        @keyframes cosmicGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--quantum-teal);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero-subtitle i {
+            color: var(--planet-orange);
+        }
+
+        .scripture {
+            font-style: italic;
+            color: var(--starlight);
+            background: rgba(0, 188, 212, 0.1);
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-left: 4px solid var(--galaxy-pink);
+            position: relative;
+        }
+
+        .scripture::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--galaxy-pink);
+            position: absolute;
+            left: 10px;
+            top: -20px;
+            opacity: 0.5;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--nebula-purple), var(--cosmic-blue));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(123, 31, 162, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--quantum-teal);
+            border-color: var(--quantum-teal);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 188, 212, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 188, 212, 0.3);
+        }
+
+        /* ===== SECTIONS COMMON STYLES ===== */
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            display: inline-block;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--galaxy-pink));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--quantum-teal);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--planet-orange);
+        }
+
+        .highlight {
+            color: var(--quantum-teal);
+            font-weight: 700;
+            background: rgba(0, 188, 212, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .achievement-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .badge {
+            padding: 10px 20px;
+            background: linear-gradient(90deg, rgba(255, 152, 0, 0.2), rgba(236, 64, 122, 0.2));
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .badge i {
+            color: var(--planet-orange);
+        }
+
+        .fun-fact {
+            background: rgba(26, 35, 126, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 1px solid rgba(0, 188, 212, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fun-fact::before {
+            content: '🚀';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+        .fun-fact h4 {
+            color: var(--planet-orange);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* ===== TECH STACK SECTION ===== */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .tech-card {
+            background: rgba(26, 35, 126, 0.2);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--galaxy-pink));
+            transform: scaleX(0);
+            transition: transform 0.4s;
+            transform-origin: left;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--quantum-teal);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.2);
+        }
+
+        .tech-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tech-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-card:nth-child(1) .tech-icon { color: #f0db4f; } /* JavaScript */
+        .tech-card:nth-child(2) .tech-icon { color: #e34c26; } /* HTML */
+        .tech-card:nth-child(3) .tech-icon { color: #1572b6; } /* CSS */
+        .tech-card:nth-child(4) .tech-icon { color: #02569B; } /* Flutter */
+        .tech-card:nth-child(5) .tech-icon { color: #239120; } /* C# */
+        .tech-card:nth-child(6) .tech-icon { color: #512bd4; } /* ASP.NET */
+        .tech-card:nth-child(7) .tech-icon { color: #00758f; } /* SQL */
+
+        /* ===== PROJECTS SECTION ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: rgba(26, 35, 126, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 1px solid rgba(0, 188, 212, 0.1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--quantum-teal);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.2);
+        }
+
+        .project-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            background: rgba(10, 14, 23, 0.5);
+        }
+
+        .project-header h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--quantum-teal);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tag {
+            padding: 5px 15px;
+            background: rgba(123, 31, 162, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .project-body p {
+            color: #b0c4ff;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--planet-orange);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--galaxy-pink);
+            gap: 12px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: rgba(26, 35, 126, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+            border: 1px solid transparent;
+        }
+
+        .contact-card:hover {
+            border-color: var(--quantum-teal);
+            transform: translateX(10px);
+            background: rgba(26, 35, 126, 0.3);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            background: rgba(0, 188, 212, 0.1);
+            flex-shrink: 0;
+        }
+
+        .contact-card:nth-child(1) .contact-icon { color: #0077b5; } /* LinkedIn */
+        .contact-card:nth-child(2) .contact-icon { color: #f0db4f; } /* GitHub */
+        .contact-card:nth-child(3) .contact-icon { color: #E4405F; } /* Instagram */
+        .contact-card:nth-child(4) .contact-icon { color: #ea4335; } /* Email */
+
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--quantum-teal);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid rgba(0, 188, 212, 0.2);
+            margin-top: 50px;
+            background: rgba(10, 14, 23, 0.8);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--quantum-teal), var(--galaxy-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .copyright {
+            color: #b0c4ff;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 14, 23, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                gap: 15px;
+                border-top: 1px solid rgba(0, 188, 212, 0.2);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tech-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div id="stars-container"></div>
+    <div id="planets-container"></div>
+    <div id="comets-container"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="logo">MOH<span style="color: var(--quantum-teal)">AU</span></a>
+            
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#tech">Tech Stack</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-subtitle">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Information Technology Graduate (2x Cum Laude)</span>
+                </div>
+                
+                <h1>Mohau Letooane</h1>
+                
+                <p style="font-size: 1.3rem; margin: 20px 0 30px; color: #b0c4ff; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    Cosmic Developer crafting digital experiences that orbit around innovation, clean code, and stellar user interfaces.
+                </p>
+                
+                <div class="scripture">
+                    <p>"Each of you should use whatever gift you have received to serve others, as faithful stewards of God's grace in its various forms."</p>
+                    <p style="text-align: right; margin-top: 10px; font-weight: 600; color: var(--planet-orange);">- 1 Peter 4:10</p>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Explore Projects
+                    </a>
+                    <a href="www.linkedin.com/in/mohau-letooane-4b30b22a7" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-linkedin"></i> Connect on LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Blending technical expertise with creative vision to build software that reaches for the stars</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Cosmic Developer Journey 🚀</h3>
+                    <p>I'm a passionate <span class="highlight">Information Technology Graduate</span> with double Cum Laude honors, specializing in creating innovative software solutions that bridge functionality with immersive user experiences.</p>
+                    
+                    <p>My development philosophy orbits around the idea that <span class="highlight">great code should be like the universe</span> - vast in possibilities, structured in its laws, and beautiful in its execution.</p>
+                    
+                    <div class="achievement-badges">
+                        <div class="badge">
+                            <i class="fas fa-medal"></i>
+                            <span>2x Cum Laude</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-code"></i>
+                            <span>Software Development</span>
+                        </div>
+                        <div class="badge">
+                            <i class="fas fa-globe"></i>
+                            <span>Web Development</span>
+                        </div>
+                    </div>
+                    
+                    <div class="fun-fact">
+                        <h4>🌌 Cosmic Fun Fact:</h4>
+                        <p>Just like the universe is constantly expanding, my curiosity for new technologies knows no bounds. Each project I build adds another star to my digital galaxy!</p>
+                    </div>
+                </div>
+                
+                <div class="about-text">
+                    <h3>Mission & Vision</h3>
+                    <p>With strong proficiency in both front-end and back-end technologies, I build applications that are <span class="highlight">scalable, efficient, and visually captivating</span>.</p>
+                    
+                    <p>My technical journey has taken me from foundational web technologies to cross-platform mobile development and robust backend systems, always pushing the boundaries of what's possible.</p>
+                    
+                    <div class="fun-fact">
+                        <h4>💫 Development Philosophy:</h4>
+                        <p>In coding as in astronomy, the most profound solutions come from understanding fundamental principles and applying them in innovative ways to solve complex problems.</p>
+                    </div>
+                    
+                    <p style="margin-top: 20px;">I believe in using my skills to create software that not only solves problems but also inspires and serves others, living out the principle of 1 Peter 4:10 in the digital realm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section id="tech" class="tech">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Tech Stack</h2>
+                <p class="section-subtitle">The tools and technologies I use to build digital experiences</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Interactive & dynamic web applications</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <p>Semantic & accessible web structure</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p>Styling & responsive design</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Flutter</h3>
+                    <p>Cross-platform mobile apps</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>C#</h3>
+                    <p>Game & application development</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>ASP.NET</h3>
+                    <p>Enterprise backend systems</p>
+                </div>
+                
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>SQL</h3>
+                    <p>Database design & management</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Cosmic Projects</h2>
+                <p class="section-subtitle">A constellation of my recent work and contributions</p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Fixem -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Fixem</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Mobile App</span>
+                            <span class="project-tag">Employment</span>
+                            <span class="project-tag">Flutter</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>Integrated Employment Platform for Unskilled Youth addressing South Africa's 45.5% youth unemployment rate by connecting unskilled youth with job opportunities and skills development.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- RobotDrop -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>RobotDrop</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Unity</span>
+                            <span class="project-tag">C#</span>
+                            <span class="project-tag">Game Dev</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>A 2D endless runner game developed in Unity where players control an automated robot descending floor-by-floor while avoiding spikes and enemies. Demonstrates core Unity scripting and game mechanics.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hospital Management -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Hospital Management</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Firebase</span>
+                            <span class="project-tag">Mobile</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>Hospital Management Mobile Application built using Flutter, Dart, and Firebase. Streamlines interactions between patients and hospital systems, enabling smooth appointment scheduling and management.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- KnightMaze -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>KnightMaze</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Unity</span>
+                            <span class="project-tag">C#</span>
+                            <span class="project-tag">2D Game</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>A simple 2D maze game developed in Unity where the player must navigate a dungeon, avoid patrolling monsters, find a key, and escape through the door. Demonstrates core Unity concepts and AI behavior.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- MemoDash -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>MemoDash</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">Unity</span>
+                            <span class="project-tag">C#</span>
+                            <span class="project-tag">Endless Runner</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>An immersive 2D endless runner set in a vibrant underwater world, developed in Unity. Players guide Memo, a curious fish, through treacherous ocean currents while avoiding predators and obstacles.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- FlowFinance -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>FlowFinance</h3>
+                        <div class="project-tags">
+                            <span class="project-tag">ASP.NET</span>
+                            <span class="project-tag">Flutter</span>
+                            <span class="project-tag">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="project-body">
+                        <p>Cross-platform finance management app built with ASP.NET MVC (web) and Flutter (mobile), using Firebase for authentication, data storage, and messaging. Users can manage profiles, track expenses, and analyze financial data.</p>
+                        <a href="https://github.com/Mohau051" class="project-link" target="_blank">
+                            <i class="fab fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Connect Across the Cosmos</h2>
+                <p class="section-subtitle">Let's collaborate on building something stellar together</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <a href="www.linkedin.com/in/mohau-letooane-4b30b22a7" class="contact-card" target="_blank">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>LinkedIn</h3>
+                            <p>Professional Network & Portfolio</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://github.com/Mohau051" class="contact-card" target="_blank">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>GitHub</h3>
+                            <p>Code Repository & Projects</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.instagram.com/mohau_letooane/" class="contact-card" target="_blank">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Instagram</h3>
+                            <p>Creative Journey & Updates</p>
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:letooanemohau66@gmail.com" class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>letooanemohau66@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="about-text">
+                    <h3>Let's Orbit Ideas Together</h3>
+                    <p>I'm always excited to discuss new projects, creative ideas, or opportunities to be part of your vision. Whether you need a mobile app, web solution, game development, or just want to chat about technology, I'm here.</p>
+                    
+                    <div class="fun-fact">
+                        <h4>🌠 Collaborative Galaxy:</h4>
+                        <p>Like celestial bodies in orbit, great innovations happen when passionate minds connect. Let's combine our gravitational pulls to create something truly astronomical!</p>
+                    </div>
+                    
+                    <div class="cta-buttons" style="justify-content: flex-start; margin-top: 30px;">
+                        <a href="mailto:letooanemohau66@gmail.com" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Launch a Message
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">MOH<span style="color: var(--quantum-teal)">AU</span></div>
+            <p style="max-width: 600px; margin: 0 auto 20px; color: #b0c4ff;">
+                Building digital experiences that reach for the stars, guided by innovation and the principle of 1 Peter 4:10.
+            </p>
+            <div class="copyright">
+                &copy; 2023 Mohau Letooane. Information Technology Graduate (2x Cum Laude). All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== ANIMATED BACKGROUND GENERATION =====
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Random properties
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const opacity = Math.random() * 0.7 + 0.3;
+                const duration = Math.random() * 10 + 5;
+                const delay = Math.random() * 5;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.opacity = opacity;
+                star.style.animationDuration = `${duration}s`;
+                star.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        function createPlanets() {
+            const container = document.getElementById('planets-container');
+            const planetCount = 5;
+            
+            for (let i = 0; i < planetCount; i++) {
+                const planet = document.createElement('div');
+                planet.classList.add('planet');
+                
+                // Random properties
+                const size = Math.random() * 300 + 100;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const colors = ['#7b1fa2', '#1a237e', '#00bcd4', '#ff9800', '#ec407a'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                planet.style.width = `${size}px`;
+                planet.style.height = `${size}px`;
+                planet.style.left = `${left}%`;
+                planet.style.top = `${top}%`;
+                planet.style.backgroundColor = color;
+                
+                container.appendChild(planet);
+            }
+        }
+        
+        function createComets() {
+            const container = document.getElementById('comets-container');
+            const cometCount = 3;
+            
+            for (let i = 0; i < cometCount; i++) {
+                const comet = document.createElement('div');
+                comet.classList.add('comet');
+                
+                // Random delay
+                const delay = Math.random() * 15;
+                comet.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(comet);
+            }
+        }
+        
+        // ===== MOBILE NAVIGATION =====
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            mobileToggle.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // ===== SMOOTH SCROLLING =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ===== SCROLL ANIMATIONS =====
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.tech-card, .project-card');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize elements with opacity 0 for animation
+        document.querySelectorAll('.tech-card, .project-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        // ===== INITIALIZE EVERYTHING =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create animated background
+            createStars();
+            createPlanets();
+            createComets();
+            
+            // Initial scroll animation check
+            animateOnScroll();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Fix LinkedIn URL (add https if missing)
+            const linkedinLinks = document.querySelectorAll('a[href*="linkedin.com"]');
+            linkedinLinks.forEach(link => {
+                if (link.href.startsWith('www.')) {
+                    link.href = 'https://' + link.href;
+                }
+            });
+        });
+        
+        // ===== TYPING EFFECT FOR HERO (Optional) =====
+        const heroTitle = document.querySelector('.hero h1');
+        const originalText = heroTitle.textContent;
+        
+        // Optional: Add a subtle typing effect on page load
+        setTimeout(() => {
+            heroTitle.style.animation = 'cosmicGlow 8s infinite alternate';
+        }, 1000);
+    </script>
+</body>
+</html>
